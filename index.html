@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Amit ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(135deg,#18051f,#4b164b,#160b2d);color:white;font-family:Arial,sans-serif;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.page{display:none;padding:25px;width:100%;animation:fade 1s}
+.page.active{display:block}
+h1{font-size:clamp(35px,9vw,65px);color:#ff8ecb;text-shadow:0 0 20px #ff36a5}
+p{font-size:19px;line-height:1.7;margin:20px 0}
+button{background:linear-gradient(45deg,#ff258c,#ff70bd);border:0;border-radius:30px;padding:15px 32px;color:white;font-size:18px;font-weight:bold;box-shadow:0 0 20px #ff55b5;cursor:pointer}
+.heart{position:fixed;bottom:-30px;color:#ff80bd;font-size:25px;animation:float 6s linear infinite;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@keyframes fade{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+#count{font-size:100px;color:#ff9bcf;text-shadow:0 0 30px #ff2eaa}
+.cake{font-size:90px;margin:20px}
+</style>
+</head>
+<body>
+<div class="page active" id="page1">
+  <div class="cake">🎁</div><h1>Hey Amit! ❤️</h1>
+  <p>Someone special has a surprise for you...</p>
+  <button onclick="nextPage()">Open Your Surprise 💌</button>
+</div>
+<div class="page" id="page2">
+  <h1>Get Ready! 🎉</h1><p>Your special moment is coming...</p><div id="count">5</div>
+</div>
+<div class="page" id="page3">
+  <div class="cake">🎂</div><h1>Happy Birthday</h1><h1>AMIT! ❤️</h1>
+  <p>🎊🎉🥳🎉🎊</p>
+  <p>May your life be filled with endless happiness, love, success and beautiful memories. Keep smiling and shining every day!</p>
+  <h1>Stay Blessed! 💖</h1><p>With lots of love ❤️</p>
+  <button onclick="celebrate()">Celebrate Again 🎆</button>
+</div>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function nextPage(){showPage('page2');let n=5;document.getElementById('count').innerText=n;let timer=setInterval(()=>{n--;if(n>0){document.getElementById('count').innerText=n}else{clearInterval(timer);document.getElementById('count').innerText='🎉';setTimeout(()=>showPage('page3'),700)}},1000)}
+function celebrate(){for(let i=0;i<50;i++){let e=document.createElement('div');e.className='heart';e.innerHTML=['❤️','💖','🎉','✨','🎊'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(3+Math.random()*4)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),7000)}}
+setInterval(()=>{let h=document.createElement('div');h.className='heart';h.innerHTML='❤️';h.style.left=Math.random()*100+'vw';h.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8000)},400);
+</script>
+</body>
+</html>
